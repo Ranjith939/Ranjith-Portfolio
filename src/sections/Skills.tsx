@@ -8,7 +8,10 @@ import { openProject } from '../utils/router'
 const projectsFor = (skill: string) => {
   const terms = (skillAliases[skill] ?? [skill]).map((t) => t.toLowerCase())
   return projects.filter((p) =>
-    [...p.technologies, ...p.architecture].some((t) => terms.some((term) => t.toLowerCase().startsWith(term))),
+    [...p.technologies, ...p.architecture].some((t) => {
+      const tech = t.toLowerCase()
+      return terms.some((term) => tech === term || tech.startsWith(term + ' '))
+    }),
   )
 }
 

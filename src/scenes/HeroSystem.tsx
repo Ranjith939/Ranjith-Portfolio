@@ -224,11 +224,12 @@ function System({ progress, reduced }: { progress: MutableRefObject<number>; red
     g.rotation.x = lerp(g.rotation.x, pose[0] - pointer.y * 0.12, ease)
     g.rotation.y = lerp(g.rotation.y, pose[1] + pointer.x * 0.28, ease)
     g.rotation.z = reduced ? 0 : Math.sin(time * 0.35) * 0.05 * w(4)
-    const wide = size.width > 900
-    g.scale.setScalar(pose[2] * (wide ? 0.74 : Math.min(0.6, (size.width / size.height) * 1.2)))
+    // side-by-side whenever the screen is landscape enough (desktop and phones turned sideways)
+    const wide = size.width > 900 || size.width > size.height * 1.3
+    g.scale.setScalar(pose[2] * (wide ? 0.74 : Math.min(0.6, (size.width / size.height) * 1.2, size.height / 1400)))
 
     g.position.x = lerp(g.position.x, wide ? 2.2 : 0, 0.1)
-    g.position.y = wide ? 0.35 : 1.15
+    g.position.y = wide ? 0.35 : size.height < 700 ? 1.45 : 1.15
     const c = chassisRef.current
     if (c) {
       c.rotation.z = reduced ? 0 : time * 0.03

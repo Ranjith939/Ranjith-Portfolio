@@ -226,6 +226,18 @@ body {
   white-space: nowrap;
 }
 
+/* hero: stage rail only where there is vertical room beside the headline */
+.stage-rail { display: none; }
+@media (min-width: 1024px) and (min-height: 760px) {
+  .stage-rail { display: block; }
+  .stage-readout { display: none; }
+}
+@media (max-height: 520px) {
+  .hero-meta,
+  .hero-top,
+  .stage-readout { display: none; }
+}
+
 /* sticky scroll stories */
 .story { position: relative; }
 .story-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
