@@ -1,0 +1,253 @@
+@import 'tailwindcss';
+@import 'lenis/dist/lenis.css';
+
+/* ───────────────────────── Design tokens ───────────────────────── */
+:root {
+  /* paper — warm editorial base */
+  --paper: #f2efe7;
+  --paper-2: #e8e4d9;
+  --paper-3: #ddd8ca;
+  --ink: #141412;
+  --ink-2: #34342f;
+  --muted: #66635b;
+  --line: rgba(20, 20, 18, 0.13);
+
+  /* graphite — system surfaces */
+  --graphite: #111211;
+  --graphite-2: #191b19;
+  --graphite-3: #232623;
+  --on-dark: #ece9e1;
+  --on-dark-muted: #9b988f;
+  --line-dark: rgba(236, 233, 225, 0.13);
+
+  /* accents */
+  --green: #3f7a36;
+  --green-lit: #79b065;
+  --cyan: #5e9ea0;
+  --blue: #5b7aa0;
+  --amber: #c98b2b;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+@theme {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-paper-3: var(--paper-3);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-graphite: var(--graphite);
+  --color-graphite-2: var(--graphite-2);
+  --color-graphite-3: var(--graphite-3);
+  --color-on-dark: var(--on-dark);
+  --color-on-dark-muted: var(--on-dark-muted);
+  --color-line-dark: var(--line-dark);
+  --color-green: var(--green);
+  --color-green-lit: var(--green-lit);
+  --color-cyan: var(--cyan);
+  --color-blue: var(--blue);
+  --color-amber: var(--amber);
+  --font-sans: 'Inter Tight Variable', 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+html {
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body {
+  font-family: var(--font-sans);
+  font-feature-settings: 'ss01', 'cv11';
+  overflow-x: clip;
+}
+::selection {
+  background: var(--green-lit);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--green-lit);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.wrap {
+  padding-inline: var(--gutter);
+  margin-inline: auto;
+  max-width: 1680px;
+}
+
+/* technical label */
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+
+.display {
+  font-weight: 560;
+  letter-spacing: -0.045em;
+  line-height: 0.88;
+}
+
+.dark {
+  background: var(--graphite);
+  color: var(--on-dark);
+  --line: var(--line-dark);
+  --muted: var(--on-dark-muted);
+}
+
+/* hairline rules */
+.rule {
+  height: 1px;
+  background: var(--line);
+}
+
+/* subtle grain over everything */
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ───────────────────────── Motion primitives ───────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.9s var(--ease-out),
+    transform 0.9s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+.reveal.is-in,
+.is-in .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+/* masked line reveal */
+.mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+.mask > span {
+  display: block;
+  transform: translateY(105%);
+  transition: transform 1.1s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+.is-in .mask > span,
+.mask.is-in > span {
+  transform: none;
+}
+
+/* line drawing for svg diagrams */
+.draw {
+  stroke-dasharray: var(--len, 400);
+  stroke-dashoffset: var(--len, 400);
+  transition: stroke-dashoffset 1.4s var(--ease-out);
+}
+.is-in .draw {
+  stroke-dashoffset: 0;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.6); opacity: 0.55; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+@keyframes blink {
+  50% { opacity: 0.25; }
+}
+@keyframes dash {
+  to { stroke-dashoffset: -24; }
+}
+@keyframes rise {
+  from { transform: translateY(0); opacity: 0; }
+  20% { opacity: 1; }
+  to { transform: translateY(-120px); opacity: 0; }
+}
+
+.blink { animation: blink 1.4s steps(2) infinite; }
+
+/* image hover depth */
+.depth-img {
+  transition: transform 1.1s var(--ease-out), filter 0.8s var(--ease-out);
+}
+.group:hover .depth-img {
+  transform: scale(1.035);
+}
+
+/* buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.7rem 1.1rem;
+  border: 1px solid currentColor;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  transition: background 0.3s, color 0.3s, transform 0.2s;
+}
+.btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.dark .btn:hover, .btn.on-dark:hover { background: var(--on-dark); color: var(--graphite); border-color: var(--on-dark); }
+.btn:active { transform: scale(0.98); }
+.btn-solid { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.btn-solid:hover { background: var(--green); border-color: var(--green); color: var(--paper); }
+.dark .btn-solid { background: var(--on-dark); color: var(--graphite); border-color: var(--on-dark); }
+.dark .btn-solid:hover { background: var(--green-lit); border-color: var(--green-lit); }
+.btn:disabled { opacity: 0.4; pointer-events: none; }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.55rem;
+  border: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* sticky scroll stories */
+.story { position: relative; }
+.story-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+
+/* custom cursor hides the native one only when active */
+html.has-cursor, html.has-cursor * { cursor: none !important; }
+
+dialog::backdrop { background: rgba(10, 11, 10, 0.55); backdrop-filter: blur(3px); }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+/* ───────────────────────── Reduced motion ───────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal, .mask > span, .draw, .depth-img {
+    transition-duration: 0.25s !important;
+    transform: none !important;
+  }
+  .draw { stroke-dashoffset: 0; }
+}
