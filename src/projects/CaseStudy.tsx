@@ -107,7 +107,7 @@ export default function CaseStudy({ id }: { id: ProjectId }) {
         {(p.metrics.length > 0 || p.outcome || DEV) && (
           <Section n="08" title="Outcome">
             {p.metrics.length > 0 && (
-              <dl className="grid grid-cols-2 gap-8 md:grid-cols-4">
+              <dl className="grid grid-cols-1 gap-8 min-[400px]:grid-cols-2 md:grid-cols-4">
                 {p.metrics.map((m) => (
                   <Reveal key={m.label} className="flex flex-col-reverse border-t border-ink pt-4">
                     <dt className="mono mt-2 text-muted">{m.label}</dt>

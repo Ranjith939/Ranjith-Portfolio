@@ -28,15 +28,15 @@ export function Hero({ ready }: { ready: boolean }) {
         </SceneMount>
 
         {/* top metadata */}
-        <div className="wrap pointer-events-none relative flex justify-between pt-20 md:pt-24">
+        <div className="hero-top wrap pointer-events-none relative flex justify-between pt-20 md:pt-24">
           <p className="mono text-muted">{site.coordinates}</p>
           <p className="mono hidden text-muted md:block">Systems in motion — index 00</p>
         </div>
 
         {/* stage rail */}
-        <ol className="pointer-events-none absolute left-[var(--gutter)] top-[20vh] hidden lg:block" aria-label="System stages">
+        <ol className="stage-rail pointer-events-none absolute inset-x-0 top-[20vh]" aria-label="System stages">
           {STAGES.map(([name, line], i) => (
-            <li key={name} className="flex items-start gap-3 py-1.5 transition-opacity duration-500" style={{ opacity: i === stage ? 1 : 0.32 }} aria-current={i === stage ? 'step' : undefined}>
+            <li key={name} className="wrap flex items-start gap-3 py-1.5 transition-opacity duration-500" style={{ opacity: i === stage ? 1 : 0.32 }} aria-current={i === stage ? 'step' : undefined}>
               <span className="mono w-6 text-muted">{String(i + 1).padStart(2, '0')}</span>
               <span>
                 <span className="mono block">{name}</span>
@@ -48,12 +48,12 @@ export function Hero({ ready }: { ready: boolean }) {
 
         <div className="wrap pointer-events-none absolute inset-x-0 bottom-0 pb-8 md:pb-12">
           {/* mobile stage readout */}
-          <p className="mono mb-5 flex items-center gap-2 lg:hidden" aria-live="polite">
+          <p className="stage-readout mono mb-5 flex items-center gap-2" aria-live="polite">
             <span className="h-1.5 w-1.5 rounded-full bg-green" />
             {String(stage + 1).padStart(2, '0')} / {STAGES[stage][0]}
           </p>
 
-          <h1 className={`display text-[clamp(2.7rem,8.2vw,9.2rem)] ${ready ? 'is-in' : ''}`}>
+          <h1 className={`display text-[clamp(2.1rem,min(8.2vw,13.5svh),9.2rem)] ${ready ? 'is-in' : ''}`}>
             {['I build systems', 'where software', 'meets the real world.'].map((l, i) => (
               <span key={l} className="mask">
                 <span style={{ '--d': `${150 + i * 110}ms` } as React.CSSProperties}>{l}</span>
@@ -63,7 +63,7 @@ export function Hero({ ready }: { ready: boolean }) {
 
           <div className={`reveal mt-6 grid gap-6 md:mt-10 md:grid-cols-[1fr_auto] md:items-end ${ready ? 'is-in' : ''}`} style={{ '--d': '600ms' } as React.CSSProperties}>
             <p className="mono text-[12px] tracking-[0.18em]">AI / Software / Hardware / Systems</p>
-            <ul className="mono grid grid-cols-2 gap-x-8 gap-y-1 text-muted md:text-right">
+            <ul className="hero-meta mono grid grid-cols-2 gap-x-8 gap-y-1 text-muted md:text-right">
               <li>{site.location}</li>
               <li>AI/ML Undergraduate</li>
               <li>{site.roles[0]}</li>
